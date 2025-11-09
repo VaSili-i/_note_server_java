@@ -10,7 +10,7 @@ import ru.general.note.service.PurposeService;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "https://note-client-rust.vercel.app", maxAge = 3600)
+@CrossOrigin(origins = "http://localhost:3000/", maxAge = 3600)
 @RequestMapping("purpose")
 public class PurposeController {
     @Autowired

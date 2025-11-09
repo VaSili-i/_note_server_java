@@ -28,7 +28,7 @@ public class NoteServiceImpl implements NoteService {
 
     @Override
     public List<ClsNoteDto> getAll() {
-        List<ClsNote> notes = clsNoteRepo.findAll();
+        List<ClsNote> notes = clsNoteRepo.findAllByOrderByIdAsc();
         List<ClsNoteDto> noteDtos = notes.stream().map(note -> {
             ClsNoteDto noteDto = null;
 
@@ -105,7 +105,7 @@ public class NoteServiceImpl implements NoteService {
         Date now = new Date();
         Date dateStart = DateUtils.atStartOfDay(now);
         Date dateEnd = DateUtils.atEndOfDay(now);
-        List<ClsNote> notes = clsNoteRepo.findByDateStartBetweenOrderByTimeStart(dateStart, dateEnd);
+        List<ClsNote> notes = clsNoteRepo.findByDateStartBetweenAndIsDeletedOrderByTimeStart(dateStart, dateEnd, false);
         List<ClsNoteDto> noteDtos = getNoteDto(notes);
 
         return noteDtos;
@@ -118,7 +118,7 @@ public class NoteServiceImpl implements NoteService {
         Date tomorrowStart = DateUtils.atStartOfDay(DateUtils.localDateTimeToDate(tomorrow));
         Date tomorrowEnd = DateUtils.atEndOfDay(DateUtils.localDateTimeToDate(tomorrow));
 
-        List<ClsNote> notes = clsNoteRepo.findByDateStartBetweenOrderByTimeStart(tomorrowStart, tomorrowEnd);
+        List<ClsNote> notes = clsNoteRepo.findByDateStartBetweenAndIsDeletedOrderByTimeStart(tomorrowStart, tomorrowEnd, false);
         List<ClsNoteDto> noteDtos = getNoteDto(notes);
 
         return noteDtos;
@@ -192,14 +192,14 @@ public class NoteServiceImpl implements NoteService {
     @Override
     public void deleteNote(Long idNote, Boolean isDeleted) {
         ClsNote note = clsNoteRepo.findById(idNote).orElseThrow();
-        note.setIsDeleted(isDeleted);
+        note.setIsDeleted(!note.getIsDeleted());
         clsNoteRepo.save(note);
     }
 
     @Override
-    public void doneNote(Long idNote, Boolean isDone) {
+    public ClsNote doneNote(Long idNote, Boolean isDone) {
         ClsNote note = clsNoteRepo.findById(idNote).orElseThrow();
-        note.setIsDone(isDone);
-        clsNoteRepo.save(note);
+        note.setIsDone(!note.getIsDone());
+        return clsNoteRepo.save(note);
     }
 }

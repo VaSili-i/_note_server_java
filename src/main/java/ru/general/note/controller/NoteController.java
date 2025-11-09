@@ -5,12 +5,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.general.note.dto.ClsNoteDto;
 import ru.general.note.dto.ClsNoteFilterDto;
+import ru.general.note.model.ClsNote;
 import ru.general.note.service.NoteService;
 
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "https://note-client-rust.vercel.app", maxAge = 3600)
+@CrossOrigin(origins = "http://localhost:3000/", maxAge = 3600)
 @RequestMapping("note")
 public class NoteController {
     @Autowired
@@ -78,17 +79,19 @@ public class NoteController {
     }
 
     @DeleteMapping("/{id_note}")
-    ResponseEntity<String> deleteNote(@PathVariable("id_note") Long idNote, @RequestParam("is_deleted") Boolean isDeleted) {
+    ResponseEntity<String> deleteNote(@PathVariable("id_note") Long idNote) {
+        boolean isDeleted = true;
         noteService.deleteNote(idNote, isDeleted);
 
         return ResponseEntity.ok("Добавлено");
     }
 
     @PutMapping("done/{id_note}")
-    ResponseEntity<String> doneNote(@PathVariable("id_note") Long idNote, @RequestParam("is_done") Boolean isDone) {
-        noteService.doneNote(idNote, isDone);
+    ResponseEntity<ClsNote> doneNote(@PathVariable("id_note") Long idNote) {
+        Boolean isDone = true;
+        var updatedNote = noteService.doneNote(idNote, isDone);
 
-        return ResponseEntity.ok("Добавлено");
+        return ResponseEntity.ok(updatedNote);
     }
 }
 

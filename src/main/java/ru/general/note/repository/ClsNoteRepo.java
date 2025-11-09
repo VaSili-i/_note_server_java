@@ -15,11 +15,15 @@ import java.util.List;
 
 @Repository
 public interface ClsNoteRepo extends CrudRepository<ClsNote, Long> {
-    List<ClsNote> findAll();
+    List<ClsNote> findAllByOrderByIdAsc();
 
     List<ClsNote> findByIsDefault(boolean isDefault);
 
-    List<ClsNote> findByDateStartBetweenOrderByTimeStart(Date timeStart, Date timeEnd);
+    List<ClsNote> findByDateStartBetweenAndIsDeletedOrderByTimeStart(
+            Date timeStart,
+            Date timeEnd,
+            boolean isDeleted
+    );
 
 
         @Query(value = "SELECT * FROM get_filter_note(" +

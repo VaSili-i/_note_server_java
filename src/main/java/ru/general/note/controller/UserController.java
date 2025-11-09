@@ -10,7 +10,7 @@ import ru.general.note.repository.ClsUserRepo;
 import javax.persistence.EntityExistsException;
 
 @RestController
-@CrossOrigin(origins = "https://note-client-rust.vercel.app", maxAge = 3600)
+@CrossOrigin(origins = "http://localhost:3000/", maxAge = 3600)
 @RequestMapping("user")
 public class UserController {
     @Autowired
@@ -30,7 +30,7 @@ public class UserController {
 
             clsUserRepo.save(newUser);
         } else {
-            throw new EntityExistsException("User already exists");
+            throw new EntityExistsException("Пользователь уже существует");
         }
 
         return ResponseEntity.ok(newUserCls);
@@ -39,7 +39,6 @@ public class UserController {
     @PutMapping
     ResponseEntity<ClsUserDto> update(@RequestBody ClsUserDto newUserCls) {
         ClsUser user = clsUserRepo.findByMail(newUserCls.getMail()).orElse(null);
-        ClsUserDto userDto = null;
         if (user != null) {
             ClsUser newUser = ClsUser.builder()
                     .login(newUserCls.getLogin())
@@ -49,7 +48,7 @@ public class UserController {
 
             clsUserRepo.save(newUser);
         } else {
-            throw new EntityExistsException("User already exists");
+            throw new EntityExistsException("Пользователь не найден");
         }
 
         return ResponseEntity.ok(newUserCls);

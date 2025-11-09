@@ -2,6 +2,7 @@ package ru.general.note.service;
 
 import ru.general.note.dto.ClsNoteDto;
 import ru.general.note.dto.ClsNoteFilterDto;
+import ru.general.note.model.ClsNote;
 
 import java.util.List;
 
@@ -16,5 +17,5 @@ public interface NoteService {
     void addDefaultToDay(List<ClsNoteDto> noteDto);
     void updateNote(ClsNoteDto noteDto);
     void deleteNote(Long idNote, Boolean isDeleted);
-    void doneNote(Long idNote, Boolean isDone);
+    ClsNote doneNote(Long idNote, Boolean isDone);
 }

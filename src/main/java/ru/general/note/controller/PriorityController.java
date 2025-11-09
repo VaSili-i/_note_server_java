@@ -11,7 +11,7 @@ import ru.general.note.service.PriorityService;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "https://note-client-rust.vercel.app", maxAge = 3600)
+@CrossOrigin(origins = "http://localhost:3000/", maxAge = 3600)
 @RequestMapping("priority")
 public class PriorityController {
     @Autowired

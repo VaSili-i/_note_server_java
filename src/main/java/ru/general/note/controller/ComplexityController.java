@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("complexity")
-@CrossOrigin(origins = "https://note-client-rust.vercel.app", maxAge = 3600)
+@CrossOrigin(origins = "http://localhost:3000/", maxAge = 3600)
 public class ComplexityController {
     @Autowired
     ComplexityService complexityService;
